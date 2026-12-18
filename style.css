@@ -1,0 +1,145 @@
+:root {
+  --term: #0f1013; --raised: #17191e; --ink: #ecebe6; --dim: #9096a0; --rule: #262a31;
+  --main: #ecebe6; --feat: #ff9f43; --long: #57d3b0;
+  --gap: 36px; --graph-w: 136px; --dot-x0: 18px;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--term); scrollbar-width: thin; scrollbar-color: #3a3f48 transparent; scroll-padding-top: 72px; }
+body { margin: 0; color: var(--ink); font: 400 16px/1.6 "Inter", system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--feat); outline-offset: 3px; border-radius: 4px; }
+code, .hash, .ref, time, .cmd, kbd, .top, .shell { font-family: "JetBrains Mono", ui-monospace, monospace; }
+kbd { font-size: .85em; padding: 1px 6px; border-radius: 4px; background: var(--raised); box-shadow: inset 0 0 0 1px var(--rule); color: var(--ink); }
+
+/* background glow in the colour of the branch you are on (JS sets `color`) */
+.glow { position: fixed; z-index: 0; left: -25vmax; top: 5vh; width: 85vmax; height: 85vmax; border-radius: 50%;
+  background: radial-gradient(closest-side, currentColor, transparent); color: var(--main); opacity: .07; pointer-events: none; }
+.hero, main, .shell, .foot { position: relative; z-index: 1; }
+
+/* top bar */
+.top { position: fixed; z-index: 50; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  padding: 14px 24px; font-size: 13px; background: linear-gradient(var(--term) 55%, transparent); }
+.top a { white-space: nowrap; text-decoration: none; color: var(--dim); padding: 6px 4px; transition: color .16s; }
+.top .me { color: var(--ink); }
+.top span { display: flex; gap: 16px; }
+.top .cv { color: var(--ink); box-shadow: inset 0 -1px 0 var(--feat); }
+@media (hover: hover) and (pointer: fine) { .top a:hover { color: var(--ink); } }
+
+/* hero */
+.hero { min-height: 100svh; max-width: 1040px; margin: 0 auto; padding: 120px 24px 48px; display: grid; align-content: center; gap: 22px; }
+.cmd { margin: 0; color: var(--dim); font-size: 15px; }
+.prompt { color: var(--long); }
+.typed::after { content: ""; display: inline-block; width: .6ch; height: 1.1em; margin-inline-start: 2px; vertical-align: -.18em; background: var(--feat); animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+h1 { margin: 0; font: 700 clamp(3rem, 9vw, 6.4rem)/0.95 "Bricolage Grotesque", sans-serif; letter-spacing: -0.03em; text-wrap: balance; max-width: 12ch; }
+.lede { margin: 0; max-width: 48ch; color: #c9c8c2; font-size: clamp(1.05rem, 1.6vw, 1.25rem); text-wrap: pretty; }
+.links { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 0; }
+.btn { display: inline-block; max-width: 100%; overflow-wrap: anywhere; padding: 11px 18px; border-radius: 8px; background: var(--feat); color: #1a1106; font-weight: 600; text-decoration: none; transition: transform .16s var(--ease-out), background-color .16s; }
+.btn.ghost { background: var(--raised); color: var(--ink); box-shadow: inset 0 0 0 1px var(--rule); }
+.btn:active { transform: scale(.97); }
+@media (hover: hover) and (pointer: fine) { .btn:hover { background: #ffb36b; } .btn.ghost:hover { background: #20232a; } }
+.hint { margin: 28px 0 0; color: var(--dim); font: 13px/1.8 "JetBrains Mono", monospace; }
+
+/* log + graph */
+main { max-width: 1040px; margin: 0 auto; padding: 0 24px 24px; }
+.graph { position: absolute; top: 0; left: 24px; width: var(--graph-w); height: 100%; overflow: visible; pointer-events: none; }
+.log { list-style: none; margin: 0; padding: 0 0 0 var(--graph-w); position: relative; }
+.row { position: relative; padding: 12px 0 14px; max-width: 760px; outline-offset: 6px; }
+.line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; }
+summary.line { cursor: pointer; list-style: none; }
+summary.line::-webkit-details-marker { display: none; }
+/* git show hint: + closed, − open */
+summary.line::after { content: "+"; font: 500 15px/1 "JetBrains Mono", monospace; color: var(--dim); transition: color .16s; }
+details[open] > summary.line::after { content: "\2212"; }
+@media (hover: hover) and (pointer: fine) { summary.line:hover .msg { color: #fff; } summary.line:hover::after { color: var(--b, var(--ink)); } }
+.hash { color: var(--feat); font-size: 13px; opacity: .85; }
+.msg { font-weight: 600; font-size: 1.02rem; transition: color .16s; }
+time { color: var(--dim); font-size: 13px; }
+.more { margin: 8px 0 2px; padding-left: 12px; box-shadow: inset 2px 0 0 var(--b, var(--rule)); color: #b8b7b1; max-width: 64ch; text-wrap: pretty; }
+.more p { margin: 0 0 6px; }
+.refs { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 14px; }
+.refs a { color: var(--ink); text-decoration-color: var(--b, var(--feat)); }
+.ref { font-size: 12px; line-height: 1; padding: 4px 7px; border-radius: 5px; font-weight: 600; }
+.ref-0 { background: var(--main); color: var(--term); }
+.ref-1, .ref-2 { background: var(--b); color: #12100c; }
+/* one colour per branch; JS reads --b so the SVG lines match the CSS */
+.row[data-branch=frontend] { --b: #ff7eb6; } .row[data-branch=security] { --b: #ff5f56; }
+.row[data-branch=freelance] { --b: #57d3b0; } .row[data-branch=redkit] { --b: #ff9f43; }
+.row[data-branch=casaos] { --b: #5fa8ff; } .row[data-branch=squish] { --b: #b48cff; }
+.row[data-branch=obour] { --b: #f4d35e; } .row[data-branch=shelltint] { --b: #f2a68a; } .row[data-branch=study] { --b: #9be36b; }
+.row[data-branch] .hash { color: var(--b); }
+.ref-head { background: var(--long); color: #04201a; }
+.ref-tag { box-shadow: inset 0 0 0 1px var(--feat); color: var(--feat); }
+.row[data-kind="m"] .msg { color: var(--dim); font-weight: 500; }
+.chapter { padding: 64px 0 10px; }
+.chapter h2 { margin: 0; font: 700 clamp(1.9rem, 4.5vw, 3rem)/1 "Bricolage Grotesque", sans-serif; letter-spacing: -0.02em; }
+.chapter:first-child { padding-top: 24px; }
+
+/* project image card on the branch */
+.shot { display: block; width: min(420px, 100%); margin: 14px 0 4px; border-radius: 10px; overflow: hidden; background: var(--raised);
+  box-shadow: 0 0 0 1px var(--rule); transition: box-shadow .2s var(--ease-out); }
+.shot img { display: block; width: 100%; height: auto; transition: transform .35s var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .shot:hover { box-shadow: 0 0 0 1px var(--b), 0 0 0 5px color-mix(in srgb, var(--b) 20%, transparent); } .shot:hover img { transform: scale(1.025); } }
+
+.skills { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 4px 0 6px; }
+.skills dt { color: var(--ink); font-weight: 600; }
+.skills dd { margin: 0; }
+
+/* terminal after HEAD */
+.shell { max-width: 1040px; margin: 0 auto; padding: 0 24px 64px calc(24px + var(--graph-w)); font-size: 14px; }
+.shell > * { max-width: 760px; }
+#session p { margin: 0 0 4px; white-space: pre-wrap; }
+#session .echo { color: var(--ink); margin-top: 10px; }
+#session a { color: var(--long); }
+.dim { color: var(--dim); }
+.ps { color: var(--long); }
+.prompt-line { display: flex; align-items: center; gap: 8px; margin-top: 10px; padding: 10px 14px; border-radius: 8px; background: var(--raised); box-shadow: inset 0 0 0 1px var(--rule); }
+.prompt-line label { color: var(--dim); white-space: nowrap; }
+.prompt-line input { flex: 1; min-width: 0; background: none; border: 0; color: var(--ink); font: inherit; font-size: 16px; caret-color: var(--feat); }
+.prompt-line input:focus { outline: none; }
+.prompt-line:focus-within { box-shadow: inset 0 0 0 1px var(--feat); }
+
+.foot { max-width: 1040px; margin: 0 auto; padding: 40px 24px 64px; border-top: 1px solid var(--rule); color: var(--dim); font-size: 14px; }
+.foot code { color: var(--feat); margin-inline-end: 10px; }
+
+/* minimap: the whole graph, small, on the right */
+.minimap { position: fixed; z-index: 40; right: 22px; top: 50%; width: 40px; height: min(62vh, 460px); transform: translateY(-50%); opacity: 0; pointer-events: none; transition: opacity .3s; cursor: pointer; overflow: visible; }
+.minimap.on { opacity: 1; pointer-events: auto; }
+@media (max-width: 1180px) { .minimap { display: none; } }
+
+/* HEAD ring cursor (fine pointers only; JS adds .ring) */
+.cursor { position: fixed; z-index: 200; left: 0; top: 0; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; border: 2px solid var(--main); pointer-events: none; opacity: 0; transition: opacity .2s, border-color .2s; }
+.ring .cursor.on { opacity: 1; }
+.ring main, .ring main summary { cursor: none; }
+
+/* static graph (no JS): dots + main line in CSS */
+.row::before { content: ""; position: absolute; top: 21px; left: calc(var(--graph-w) * -1 + var(--dot-x0) + var(--lane, 0) * var(--gap)); width: 12px; height: 12px; border-radius: 50%; background: var(--main); }
+.row[data-lane="1"] { --lane: 1; } .row[data-lane="1"]::before { background: var(--b, var(--feat)); }
+.row[data-lane="2"] { --lane: 2; } .row[data-lane="2"]::before { background: var(--b, var(--long)); }
+.log::before { content: ""; position: absolute; top: 0; bottom: 0; left: 23px; width: 2px; background: var(--rule); }
+.motion-ready .row::before, .motion-ready .log::before { display: none; }
+
+@media (max-width: 640px) {
+  :root { --gap: 18px; --graph-w: 66px; --dot-x0: 8px; }
+  .top { padding: 12px 16px; font-size: 12px; } .top span { gap: 10px; }
+  .hero, main, .foot { padding-inline: 16px; }
+  .shell { padding-inline: 16px; }
+  .graph { left: 16px; }
+  .row::before { width: 10px; height: 10px; }
+  .log::before { left: 12px; }
+  .skills { grid-template-columns: 1fr; gap: 2px; }
+  .skills dd { margin-bottom: 8px; }
+}
+@media (hover: none), (pointer: coarse) { .hint .keys { display: none; } }
+/* project links, always visible under the image */
+.row > .refs { margin: 10px 0 0; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 13px; }
+.row > .refs a { color: var(--b); text-decoration: none; padding: 4px 0; box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--b) 45%, transparent); transition: box-shadow .16s; }
+@media (hover: hover) and (pointer: fine) { .row > .refs a:hover { box-shadow: inset 0 -1px 0 var(--b); } }
+@media (max-width: 360px) { .top .me { display: none; } .top { justify-content: flex-end; } }
+/* one always-visible line saying what a project does */
+.row > .what { margin: 6px 0 12px; max-width: 60ch; color: #c9c8c2; font-size: 15px; line-height: 1.5; }
+.row > .what::before { content: "• "; color: var(--b); }
+/* text selection in the accent colour (the branch's own colour inside a commit), see-through */
+::selection { background: color-mix(in srgb, var(--b, var(--feat)) 35%, transparent); color: var(--ink); }
